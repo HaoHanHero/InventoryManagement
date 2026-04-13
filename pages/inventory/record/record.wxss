@@ -1,0 +1,57 @@
+.filter-bar {
+  display: flex;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 8rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.filter-item {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 8rpx;
+  font-weight: 500;
+}
+
+.filter-item.active {
+  background: #1a73e8;
+  color: #fff;
+}
+
+.record-item {
+  padding: 24rpx 30rpx;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.record-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.record-product {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.record-qty {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.record-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}

@@ -1,0 +1,83 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-header-icon">💰</text>
+    <text class="page-header-title">销售开单</text>
+  </view>
+
+  <!-- 客户选择 -->
+  <view class="card">
+    <view class="section-title">客户信息</view>
+    <view class="form-group">
+      <text class="form-label">选择客户 *</text>
+      <picker mode="selector" range="{{customerNames}}" value="{{customerIndex}}" bindchange="onCustomerChange">
+        <view class="form-input picker-input">
+          <text>{{customerIndex >= 0 ? customerNames[customerIndex] : '请选择客户'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="card">
+    <view class="flex-between mb-20">
+      <text class="section-title" style="margin-bottom:0">商品明细</text>
+      <view class="add-item-btn" bindtap="onShowAddItem">+ 添加商品</view>
+    </view>
+
+    <view wx:if="{{items.length === 0}}" style="padding:30rpx;text-align:center">
+      <text class="text-gray">请点击"添加商品"</text>
+    </view>
+
+    <view wx:for="{{items}}" wx:key="productId" class="item-row">
+      <view class="item-info">
+        <text class="item-name">{{item.productName}}</text>
+        <text class="text-small text-gray">单价 ¥{{item.price}} × {{item.quantity}}</text>
+      </view>
+      <view class="item-right">
+        <text class="item-amount">¥{{item.amount}}</text>
+        <text class="item-remove" bindtap="onRemoveItem" data-index="{{index}}">删除</text>
+      </view>
+    </view>
+
+    <!-- 合计 -->
+    <view class="total-bar" wx:if="{{items.length > 0}}">
+      <text class="total-label">合计</text>
+      <text class="total-value">¥{{totalAmount}}</text>
+    </view>
+  </view>
+
+  <!-- 其他信息 -->
+  <view class="card">
+    <view class="form-group">
+      <text class="form-label">操作人 *</text>
+      <input class="form-input" value="{{form.operator}}" data-field="operator" bindinput="onInput" placeholder="请输入操作人" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <textarea class="form-textarea" value="{{form.remark}}" data-field="remark" bindinput="onInput" placeholder="订单备注" />
+    </view>
+  </view>
+
+  <button class="btn-success mt-20" bindtap="onSubmit">确认开单 (¥{{totalAmount}})</button>
+
+  <!-- 添加商品弹窗 -->
+  <view class="modal-mask" wx:if="{{showAddItem}}" bindtap="onHideAddItem"></view>
+  <view class="modal-content" wx:if="{{showAddItem}}">
+    <text class="modal-title">添加商品</text>
+    <view class="form-group">
+      <text class="form-label">选择产品</text>
+      <picker mode="selector" range="{{productNames}}" value="{{productIndex}}" bindchange="onProductSelect">
+        <view class="form-input picker-input">
+          <text>{{productNames[productIndex]}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">数量</text>
+      <input class="form-input" type="number" value="{{itemQty}}" bindinput="onItemQtyInput" placeholder="1" />
+    </view>
+    <button class="btn-primary" bindtap="onAddItem">添加</button>
+  </view>
+</view>

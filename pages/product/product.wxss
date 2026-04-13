@@ -1,0 +1,87 @@
+.product-card {
+  padding: 28rpx;
+}
+
+.product-card:active {
+  transform: scale(0.98);
+}
+
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 6rpx;
+}
+
+.product-id {
+  font-size: 24rpx;
+}
+
+.product-price {
+  text-align: right;
+}
+
+.price-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ea4335;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-tags {
+  display: flex;
+  gap: 10rpx;
+}
+
+.stock-info {
+  font-size: 26rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.stock-low {
+  color: #ea4335;
+  font-weight: 600;
+}
+
+.fab-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 60rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #1a73e8, #4285f4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(26, 115, 232, 0.4);
+}
+
+.fab-icon {
+  color: #fff;
+  font-size: 56rpx;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.fab-btn:active {
+  transform: scale(0.9);
+}

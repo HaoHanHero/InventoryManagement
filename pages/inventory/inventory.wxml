@@ -1,0 +1,56 @@
+<view class="container">
+  <!-- 库存总览 -->
+  <view class="stock-summary">
+    <view class="summary-item">
+      <text class="summary-value text-blue">{{totalQty}}</text>
+      <text class="summary-label">总数量</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-value text-green">¥{{totalValue}}</text>
+      <text class="summary-label">总价值(成本)</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-btns">
+    <view class="action-btn action-in" bindtap="onInbound">
+      <text class="action-icon">📦</text>
+      <text class="action-text">入库</text>
+    </view>
+    <view class="action-btn action-out" bindtap="onOutbound">
+      <text class="action-icon">📤</text>
+      <text class="action-text">出库</text>
+    </view>
+    <view class="action-btn action-record" bindtap="onRecord">
+      <text class="action-icon">📋</text>
+      <text class="action-text">记录</text>
+    </view>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search-bar">
+    <text style="font-size:36rpx">🔍</text>
+    <input class="search-input" placeholder="搜索产品" bindinput="onSearch" />
+  </view>
+
+  <!-- 库存列表 -->
+  <view wx:if="{{stockList.length === 0}}" class="empty-state">
+    <text class="empty-icon">📦</text>
+    <text class="empty-text">暂无库存数据</text>
+  </view>
+
+  <view wx:for="{{stockList}}" wx:key="id" class="card stock-item" bindtap="onItemTap" data-id="{{item.id}}">
+    <view class="stock-item-left">
+      <text class="stock-item-name">{{item.name}}</text>
+      <view class="stock-item-tags">
+        <text class="tag tag-blue" wx:if="{{item.category}}">{{item.category}}</text>
+        <text class="tag tag-red" wx:if="{{item.isLow}}">低库存</text>
+      </view>
+    </view>
+    <view class="stock-item-right">
+      <text class="stock-qty {{item.isLow ? 'text-red' : ''}}">{{item.quantity}} {{item.unit}}</text>
+      <text class="stock-val text-small text-gray">¥{{item.valueStr}}</text>
+    </view>
+  </view>
+</view>

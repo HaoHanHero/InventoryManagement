@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>镜头进销存管理系统</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div class="nav-bar" id="navBar">
+    <button class="back-btn" id="backBtn" style="display:none" onclick="goBack()">‹</button>
+    <span id="navTitle">镜头进销存</span>
+  </div>
+  <div class="page-content" id="pageContent">
+    <!-- HOME -->
+    <div class="page-view active" id="page-home">
+      <div class="welcome-bar"><h2>镜头进销存</h2><p>今天是个好日子，祝生意兴隆！</p></div>
+      <div class="stats-grid" id="homeStats"></div>
+      <div class="card">
+        <div class="section-title">快捷操作</div>
+        <div class="quick-grid">
+          <div class="quick-item" onclick="navigateTo('inbound')"><span class="qi">📦</span><span>入库</span></div>
+          <div class="quick-item" onclick="navigateTo('outbound')"><span class="qi">📤</span><span>出库</span></div>
+          <div class="quick-item" onclick="navigateTo('sales-create')"><span class="qi">💰</span><span>开单</span></div>
+          <div class="quick-item" onclick="navigateTo('customer-add')"><span class="qi">👤</span><span>新客户</span></div>
+          <div class="quick-item" onclick="navigateTo('stats')"><span class="qi">📊</span><span>统计</span></div>
+          <div class="quick-item" onclick="navigateTo('product')"><span class="qi">🏷️</span><span>产品</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:12px">
+          <span class="section-title" style="margin:0">最近订单</span>
+          <span class="text-sm text-blue" style="cursor:pointer" onclick="switchTab('sales')">查看全部 ›</span>
+        </div>
+        <div id="homeOrders"></div>
+      </div>
+    </div>
+    <!-- INVENTORY -->
+    <div class="page-view" id="page-inventory">
+      <div class="summary-row" id="invSummary"></div>
+      <div class="action-btns">
+        <div class="action-btn" onclick="navigateTo('inbound')"><span class="ai">📦</span><span class="at">入库</span></div>
+        <div class="action-btn" onclick="navigateTo('outbound')"><span class="ai">📤</span><span class="at">出库</span></div>
+        <div class="action-btn" onclick="navigateTo('records')"><span class="ai">📋</span><span class="at">记录</span></div>
+      </div>
+      <div class="search-bar"><span>🔍</span><input placeholder="搜索产品" oninput="filterStock(this.value)"></div>
+      <div id="invList"></div>
+    </div>
+    <!-- SALES -->
+    <div class="page-view" id="page-sales">
+      <div class="month-sales-card"><div class="ml">本月销售额</div><div class="mv" id="salesMonthTotal">¥0</div></div>
+      <div class="filter-bar" id="salesFilter"></div>
+      <div id="salesList"></div>
+      <div class="fab fab-green" onclick="navigateTo('sales-create')">+</div>
+    </div>
+    <!-- CUSTOMER -->
+    <div class="page-view" id="page-customer">
+      <div class="summary-row" id="custSummary"></div>
+      <div class="search-bar"><span>🔍</span><input placeholder="搜索客户名/联系人/电话" oninput="filterCustomers(this.value)"></div>
+      <div id="custList"></div>
+      <div class="fab fab-blue" onclick="navigateTo('customer-add')">+</div>
+    </div>
+    <!-- MINE -->
+    <div class="page-view" id="page-mine">
+      <div class="mine-header"><div class="ma">🏭</div><h2>莱卡镜头科技</h2><p>镜头进销存管理系统</p></div>
+      <div class="card data-ov" id="mineOv"></div>
+      <div class="card menu-card">
+        <div class="menu-item" onclick="navigateTo('stats')"><span class="mi">📊</span><span class="mt2">数据统计</span><span class="ma2">›</span></div>
+        <div class="menu-item" onclick="navigateTo('product')"><span class="mi">🏷️</span><span class="mt2">产品管理</span><span class="ma2">›</span></div>
+        <div class="menu-item" onclick="navigateTo('records')"><span class="mi">📋</span><span class="mt2">出入库记录</span><span class="ma2">›</span></div>
+      </div>
+      <div class="card menu-card">
+        <div class="menu-item" onclick="resetDemo()"><span class="mi">🔄</span><span class="mt2">恢复演示数据</span><span class="ma2">›</span></div>
+        <div class="menu-item" onclick="clearAllData()"><span class="mi">🗑️</span><span class="mt2 text-red">清除所有数据</span><span class="ma2">›</span></div>
+        <div class="menu-item" onclick="showAbout()"><span class="mi">ℹ️</span><span class="mt2">关于系统</span><span class="ma2">›</span></div>
+      </div>
+      <div style="text-align:center;padding:16px;font-size:12px;color:#999" id="mineStorage"></div>
+    </div>
+    <!-- SUB PAGES -->
+    <div class="page-view" id="page-product">
+      <div class="search-bar"><span>🔍</span><input placeholder="搜索产品名称/编号" oninput="filterProducts(this.value)"></div>
+      <div id="productList"></div>
+      <div class="fab fab-blue" onclick="navigateTo('product-add')">+</div>
+    </div>
+    <div class="page-view" id="page-product-add"><div class="card" id="productAddForm"></div><button class="btn btn-primary mt" id="productAddBtn" onclick="saveProduct()">添加产品</button></div>
+    <div class="page-view" id="page-product-detail"></div>
+    <div class="page-view" id="page-inbound"><div class="page-header"><div class="phi">📦</div><h2>产品入库</h2><p>将生产完成的镜头入库</p></div><div class="card" id="inboundForm"></div><button class="btn btn-success mt" onclick="submitInbound()">确认入库</button></div>
+    <div class="page-view" id="page-outbound"><div class="page-header"><div class="phi">📤</div><h2>产品出库</h2><p>销售发货或其他出库操作</p></div><div class="card" id="outboundForm"></div><button class="btn btn-warning mt" onclick="submitOutbound()">确认出库</button></div>
+    <div class="page-view" id="page-records"><div class="filter-bar" id="recordFilter"></div><div id="recordList"></div></div>
+    <div class="page-view" id="page-sales-create">
+      <div class="page-header"><div class="phi">💰</div><h2>销售开单</h2></div>
+      <div class="card"><div class="section-title">客户信息</div><div class="form-group"><label class="form-label">选择客户 *</label><select class="form-select" id="scCustomer"><option value="">请选择客户</option></select></div></div>
+      <div class="card"><div class="flex-between" style="margin-bottom:12px"><span class="section-title" style="margin:0">商品明细</span><span class="btn btn-sm btn-outline" onclick="showAddItemModal()">+ 添加商品</span></div><div id="scItems"></div><div id="scTotal" style="display:none"></div></div>
+      <div class="card"><div class="form-group"><label class="form-label">操作人 *</label><input class="form-input" id="scOperator" placeholder="请输入操作人"></div><div class="form-group"><label class="form-label">备注</label><textarea class="form-textarea" id="scRemark" placeholder="订单备注"></textarea></div></div>
+      <button class="btn btn-success mt" id="scSubmitBtn" onclick="submitSalesOrder()">确认开单 (¥0)</button>
+    </div>
+    <div class="page-view" id="page-sales-detail"></div>
+    <div class="page-view" id="page-customer-add"><div class="card" id="customerAddForm"></div><button class="btn btn-primary mt" id="custAddBtn" onclick="saveCustomer()">添加客户</button></div>
+    <div class="page-view" id="page-customer-detail"></div>
+    <div class="page-view" id="page-stats"></div>
+  </div>
+  <div class="tab-bar" id="tabBar">
+    <div class="tab-item active" onclick="switchTab('home')"><span class="tab-icon">🏠</span><span class="tab-label">首页</span></div>
+    <div class="tab-item" onclick="switchTab('inventory')"><span class="tab-icon">📦</span><span class="tab-label">库存</span></div>
+    <div class="tab-item" onclick="switchTab('sales')"><span class="tab-icon">💰</span><span class="tab-label">销售</span></div>
+    <div class="tab-item" onclick="switchTab('customer')"><span class="tab-icon">👤</span><span class="tab-label">客户</span></div>
+    <div class="tab-item" onclick="switchTab('mine')"><span class="tab-icon">⚙️</span><span class="tab-label">我的</span></div>
+  </div>
+  <div class="modal-mask" id="modalMask" onclick="hideModal()"></div>
+  <div class="modal-sheet" id="modalSheet">
+    <h3>添加商品</h3>
+    <div class="form-group"><label class="form-label">选择产品</label><select class="form-select" id="modalProduct"></select></div>
+    <div class="form-group"><label class="form-label">数量</label><input class="form-input" id="modalQty" type="number" value="1" min="1"></div>
+    <button class="btn btn-primary" onclick="addSalesItem()">添加</button>
+  </div>
+</div>
+<script src="app-core.js"></script>
+<script src="app-pages.js"></script>
+</body>
+</html>

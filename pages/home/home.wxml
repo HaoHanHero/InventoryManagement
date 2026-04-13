@@ -1,0 +1,61 @@
+<view class="container home-page">
+  <!-- 顶部欢迎 -->
+  <view class="welcome-bar card">
+    <view class="welcome-text">
+      <text class="text-large text-bold">镜头进销存</text>
+      <text class="text-small text-gray mt-10">今天是个好日子，祝生意兴隆！</text>
+    </view>
+  </view>
+
+  <!-- 核心数据卡片 -->
+  <view class="stats-grid">
+    <view class="stat-card stat-blue">
+      <text class="stat-value">¥{{monthSales}}</text>
+      <text class="stat-label">本月销售</text>
+    </view>
+    <view class="stat-card stat-green">
+      <text class="stat-value">{{totalStock}}</text>
+      <text class="stat-label">库存总量</text>
+    </view>
+    <view class="stat-card stat-orange">
+      <text class="stat-value">{{pendingOrders}}</text>
+      <text class="stat-label">待处理</text>
+    </view>
+    <view class="stat-card stat-red">
+      <text class="stat-value">{{lowStockCount}}</text>
+      <text class="stat-label">低库存</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="card">
+    <view class="section-title">快捷操作</view>
+    <view class="quick-grid">
+      <view class="quick-item" wx:for="{{quickActions}}" wx:key="text" bindtap="onQuickAction" data-url="{{item.url}}">
+        <view class="quick-icon">{{item.icon}}</view>
+        <text class="quick-text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近订单 -->
+  <view class="card">
+    <view class="flex-between mb-20">
+      <text class="section-title" style="margin-bottom:0">最近订单</text>
+      <text class="text-small text-blue" bindtap="onViewAllOrders">查看全部 ></text>
+    </view>
+    <view wx:if="{{recentOrders.length === 0}}" class="empty-state" style="padding:40rpx">
+      <text class="text-gray">暂无订单数据</text>
+    </view>
+    <view wx:for="{{recentOrders}}" wx:key="id" class="order-item" bindtap="onViewOrder" data-id="{{item.id}}">
+      <view class="order-left">
+        <text class="order-customer">{{item.customerName}}</text>
+        <text class="order-date text-small text-gray">{{item.date}} · {{item.id}}</text>
+      </view>
+      <view class="order-right">
+        <text class="order-amount">¥{{item.totalAmountStr}}</text>
+        <text class="tag {{item.status === '已完成' ? 'tag-green' : item.status === '待发货' ? 'tag-orange' : 'tag-blue'}}">{{item.status}}</text>
+      </view>
+    </view>
+  </view>
+</view>

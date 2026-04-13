@@ -1,0 +1,68 @@
+<view class="container" wx:if="{{customer}}">
+  <!-- 客户头部 -->
+  <view class="customer-header card">
+    <view class="header-top">
+      <view>
+        <text class="header-name">{{customer.name}}</text>
+        <text class="tag {{customer.level === 'VIP' ? 'tag-orange' : customer.level === '重要' ? 'tag-blue' : 'tag-green'}}" style="margin-left:12rpx">{{customer.level}}</text>
+      </view>
+    </view>
+    <view class="header-info mt-20">
+      <view class="info-row">
+        <text class="info-label">联系人</text>
+        <text>{{customer.contact || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">电话</text>
+        <text class="text-blue" bindtap="onCall">{{customer.phone}}</text>
+      </view>
+      <view class="info-row" wx:if="{{customer.address}}">
+        <text class="info-label">地址</text>
+        <text>{{customer.address}}</text>
+      </view>
+      <view class="info-row" wx:if="{{customer.remark}}">
+        <text class="info-label">备注</text>
+        <text>{{customer.remark}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">建档日期</text>
+        <text>{{customer.createTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 消费统计 -->
+  <view class="card stats-card">
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num text-blue">{{orders.length}}</text>
+        <text class="stat-txt">订单数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num text-green">¥{{totalSpent}}</text>
+        <text class="stat-txt">累计消费</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="btn-row">
+    <button class="btn-primary" style="width:30%" bindtap="onCall">📞 电话</button>
+    <button class="btn-success" style="width:30%" bindtap="onCreateOrder">💰 开单</button>
+    <button class="btn-outline" style="width:30%" bindtap="onEdit">✏️ 编辑</button>
+  </view>
+
+  <!-- 历史订单 -->
+  <view class="card" wx:if="{{orders.length > 0}}">
+    <text class="section-title">历史订单</text>
+    <view wx:for="{{orders}}" wx:key="id" class="order-row" bindtap="onOrderDetail" data-id="{{item.id}}">
+      <view>
+        <text class="order-row-date">{{item.date}}</text>
+        <text class="tag {{item.status === '已完成' ? 'tag-green' : 'tag-orange'}}" style="margin-left:12rpx">{{item.status}}</text>
+      </view>
+      <text class="order-row-amount">¥{{item.totalAmountStr}}</text>
+    </view>
+  </view>
+
+  <button class="btn-danger mt-30" style="opacity:0.7;font-size:28rpx" bindtap="onDelete">删除客户</button>
+</view>

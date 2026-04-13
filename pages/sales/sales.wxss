@@ -1,0 +1,112 @@
+.month-sales {
+  background: linear-gradient(135deg, #34a853, #2d8f47);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+}
+
+.month-label {
+  font-size: 26rpx;
+  opacity: 0.9;
+  margin-bottom: 10rpx;
+}
+
+.month-value {
+  font-size: 52rpx;
+  font-weight: 700;
+}
+
+/* 横向筛选 */
+.filter-scroll {
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+}
+
+.filter-bar-h {
+  display: inline-flex;
+  gap: 16rpx;
+  padding: 8rpx 0;
+}
+
+.filter-tab {
+  display: inline-block;
+  padding: 14rpx 30rpx;
+  background: #fff;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #666;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.filter-tab.active {
+  background: #1a73e8;
+  color: #fff;
+}
+
+/* 订单卡片 */
+.order-card {
+  padding: 24rpx 30rpx;
+}
+
+.order-card:active {
+  transform: scale(0.98);
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.order-no {
+  font-size: 24rpx;
+  color: #999;
+  font-family: monospace;
+}
+
+.order-mid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.order-customer-name {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.order-total {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ea4335;
+}
+
+.order-bot {
+  display: flex;
+  justify-content: space-between;
+}
+
+.fab-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 60rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #34a853, #2d8f47);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(52, 168, 83, 0.4);
+}
+
+.fab-icon {
+  color: #fff;
+  font-size: 56rpx;
+  font-weight: 300;
+  line-height: 1;
+}

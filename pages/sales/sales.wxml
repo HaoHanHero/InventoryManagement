@@ -1,0 +1,44 @@
+<view class="container">
+  <!-- 本月销售额 -->
+  <view class="month-sales card">
+    <text class="month-label">本月销售额</text>
+    <text class="month-value">¥{{monthTotal}}</text>
+  </view>
+
+  <!-- 状态筛选 -->
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="filter-bar-h">
+      <view wx:for="{{statusList}}" wx:key="*this"
+        class="filter-tab {{filterStatus === item ? 'active' : ''}}"
+        bindtap="onFilterChange" data-status="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 订单列表 -->
+  <view wx:if="{{orders.length === 0}}" class="empty-state">
+    <text class="empty-icon">💰</text>
+    <text class="empty-text">暂无订单</text>
+  </view>
+
+  <view wx:for="{{orders}}" wx:key="id" class="card order-card" bindtap="onDetail" data-id="{{item.id}}">
+    <view class="order-top">
+      <text class="order-no">{{item.id}}</text>
+      <text class="tag {{item.status === '已完成' ? 'tag-green' : item.status === '待发货' ? 'tag-orange' : item.status === '已取消' ? 'tag-red' : 'tag-blue'}}">{{item.status}}</text>
+    </view>
+    <view class="order-mid">
+      <text class="order-customer-name">{{item.customerName}}</text>
+      <text class="order-total">¥{{item.totalAmountStr}}</text>
+    </view>
+    <view class="order-bot">
+      <text class="text-small text-gray">{{item.date}} · {{item.itemCount}}种产品</text>
+      <text class="text-small text-gray">{{item.operator}}</text>
+    </view>
+  </view>
+
+  <!-- 新建按钮 -->
+  <view class="fab-btn" bindtap="onCreate">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

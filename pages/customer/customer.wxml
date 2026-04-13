@@ -1,0 +1,48 @@
+<view class="container">
+  <!-- 客户统计 -->
+  <view class="customer-summary">
+    <view class="summary-item">
+      <text class="summary-value text-blue">{{totalCount}}</text>
+      <text class="summary-label">全部客户</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-value text-orange">{{vipCount}}</text>
+      <text class="summary-label">VIP客户</text>
+    </view>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search-bar">
+    <text style="font-size:36rpx">🔍</text>
+    <input class="search-input" placeholder="搜索客户名/联系人/电话" bindinput="onSearch" />
+  </view>
+
+  <!-- 客户列表 -->
+  <view wx:if="{{customers.length === 0}}" class="empty-state">
+    <text class="empty-icon">👤</text>
+    <text class="empty-text">暂无客户</text>
+  </view>
+
+  <view wx:for="{{customers}}" wx:key="id" class="card customer-card" bindtap="onDetail" data-id="{{item.id}}">
+    <view class="customer-top">
+      <view class="customer-name-row">
+        <text class="customer-name">{{item.name}}</text>
+        <text class="tag {{item.level === 'VIP' ? 'tag-orange' : item.level === '重要' ? 'tag-blue' : 'tag-green'}}">{{item.level}}</text>
+      </view>
+      <view class="call-icon" catchtap="onCall" data-phone="{{item.phone}}">📞</view>
+    </view>
+    <view class="customer-info-row">
+      <text class="text-small text-gray">联系人: {{item.contact}} · {{item.phone}}</text>
+    </view>
+    <view class="customer-stats">
+      <text class="text-small">订单 {{item.orderCount}} 笔</text>
+      <text class="text-small text-green text-bold">累计 ¥{{item.totalSpentStr}}</text>
+    </view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="fab-btn" bindtap="onAdd">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

@@ -1,0 +1,55 @@
+<view class="container" wx:if="{{product}}">
+  <view class="card">
+    <view class="detail-header">
+      <text class="detail-name">{{product.name}}</text>
+      <text class="detail-id text-gray">编号: {{product.id}}</text>
+    </view>
+
+    <view class="detail-row">
+      <text class="detail-label">分类</text>
+      <text class="tag tag-blue">{{product.category}}</text>
+    </view>
+    <view class="detail-row" wx:if="{{product.spec}}">
+      <text class="detail-label">规格</text>
+      <text>{{product.spec}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">销售价</text>
+      <text class="text-red text-bold">¥{{product.priceStr}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">成本价</text>
+      <text>¥{{product.costStr}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">利润</text>
+      <text class="text-green text-bold">¥{{product.profitStr}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">单位</text>
+      <text>{{product.unit}}</text>
+    </view>
+    <view class="detail-row" wx:if="{{product.remark}}">
+      <text class="detail-label">备注</text>
+      <text>{{product.remark}}</text>
+    </view>
+  </view>
+
+  <!-- 库存信息 -->
+  <view class="card">
+    <view class="stock-display">
+      <text class="stock-label">当前库存</text>
+      <text class="stock-number {{stockQty <= 5 ? 'text-red' : 'text-green'}}">{{stockQty}} {{product.unit}}</text>
+    </view>
+    <view class="stock-actions">
+      <button class="btn-success" style="width:48%" bindtap="onInbound">📦 入库</button>
+      <button class="btn-warning" style="width:48%" bindtap="onOutbound">📤 出库</button>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <button class="btn-primary" style="width:48%" bindtap="onEdit">✏️ 编辑</button>
+    <button class="btn-danger" style="width:48%" bindtap="onDelete">🗑️ 删除</button>
+  </view>
+</view>

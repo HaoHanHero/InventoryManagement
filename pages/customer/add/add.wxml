@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="card">
+    <view class="form-group">
+      <text class="form-label">客户名称 *</text>
+      <input class="form-input" value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="如 XX摄影器材店" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">联系人</text>
+      <input class="form-input" value="{{form.contact}}" data-field="contact" bindinput="onInput" placeholder="联系人姓名" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">联系电话 *</text>
+      <input class="form-input" type="number" value="{{form.phone}}" data-field="phone" bindinput="onInput" placeholder="手机号码" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">地址</text>
+      <textarea class="form-textarea" value="{{form.address}}" data-field="address" bindinput="onInput" placeholder="详细地址" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">客户等级</text>
+      <picker mode="selector" range="{{levels}}" value="{{levelIndex}}" bindchange="onLevelChange">
+        <view class="form-input picker-input">
+          <text>{{form.level}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <textarea class="form-textarea" value="{{form.remark}}" data-field="remark" bindinput="onInput" placeholder="客户备注信息" />
+    </view>
+  </view>
+
+  <button class="btn-primary mt-30" bindtap="onSave">{{isEdit ? '保存修改' : '添加客户'}}</button>
+</view>

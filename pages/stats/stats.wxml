@@ -1,0 +1,76 @@
+<view class="container">
+  <!-- 本月概览 -->
+  <view class="card overview-card">
+    <text class="section-title">📊 本月概览</text>
+    <view class="overview-grid">
+      <view class="overview-item">
+        <text class="overview-value text-green">¥{{monthSales}}</text>
+        <text class="overview-label">销售额</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-value text-blue">{{monthOrders}}</text>
+        <text class="overview-label">订单数</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-value text-orange">¥{{monthProfit}}</text>
+        <text class="overview-label">利润</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-value">¥{{avgOrderAmount}}</text>
+        <text class="overview-label">均单价</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 产品排行 -->
+  <view class="card">
+    <text class="section-title">🏆 产品销售排行</text>
+    <view wx:if="{{productRank.length === 0}}" style="padding:20rpx;text-align:center">
+      <text class="text-gray">暂无数据</text>
+    </view>
+    <view wx:for="{{productRank}}" wx:key="id" class="rank-item">
+      <view class="rank-left">
+        <view class="rank-num rank-{{index + 1}}">{{index + 1}}</view>
+        <view class="rank-info">
+          <text class="rank-name">{{item.name}}</text>
+          <text class="rank-qty text-small text-gray">销售 {{item.quantity}} 个</text>
+        </view>
+      </view>
+      <text class="rank-amount">¥{{item.amountStr}}</text>
+    </view>
+  </view>
+
+  <!-- 客户排行 -->
+  <view class="card">
+    <text class="section-title">👑 客户消费排行</text>
+    <view wx:if="{{customerRank.length === 0}}" style="padding:20rpx;text-align:center">
+      <text class="text-gray">暂无数据</text>
+    </view>
+    <view wx:for="{{customerRank}}" wx:key="id" class="rank-item">
+      <view class="rank-left">
+        <view class="rank-num rank-{{index + 1}}">{{index + 1}}</view>
+        <view class="rank-info">
+          <text class="rank-name">{{item.name}}</text>
+          <text class="rank-qty text-small text-gray">{{item.orderCount}} 笔订单</text>
+        </view>
+      </view>
+      <text class="rank-amount">¥{{item.totalAmountStr}}</text>
+    </view>
+  </view>
+
+  <!-- 库存预警 -->
+  <view class="card">
+    <text class="section-title">⚠️ 库存预警</text>
+    <view class="stock-overview mb-20">
+      <text>总库存: <text class="text-bold text-blue">{{totalStock}}</text> 件</text>
+      <text>库存价值: <text class="text-bold text-green">¥{{stockValue}}</text></text>
+    </view>
+    <view wx:if="{{lowStockProducts.length === 0}}" style="padding:20rpx;text-align:center">
+      <text class="text-green">✅ 所有产品库存充足</text>
+    </view>
+    <view wx:for="{{lowStockProducts}}" wx:key="id" class="low-stock-item">
+      <text class="low-stock-name">{{item.name}}</text>
+      <text class="low-stock-qty text-red text-bold">仅剩 {{item.qty}} 件</text>
+    </view>
+  </view>
+</view>

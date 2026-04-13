@@ -1,0 +1,49 @@
+<view class="container" wx:if="{{order}}">
+  <!-- 状态头部 -->
+  <view class="status-header {{order.status === '已完成' ? 'status-done' : order.status === '已取消' ? 'status-cancel' : 'status-pending'}}">
+    <text class="status-text">{{order.status}}</text>
+    <text class="status-no">{{order.id}}</text>
+  </view>
+
+  <!-- 客户信息 -->
+  <view class="card">
+    <view class="flex-between">
+      <view>
+        <text class="detail-customer">{{order.customerName}}</text>
+        <text class="text-small text-gray mt-10" style="display:block">{{order.date}} · 操作人: {{order.operator}}</text>
+      </view>
+      <view class="call-btn" bindtap="onCallCustomer">📞</view>
+    </view>
+  </view>
+
+  <!-- 商品明细 -->
+  <view class="card">
+    <text class="section-title">商品明细</text>
+    <view wx:for="{{order.items}}" wx:key="productId" class="item-row">
+      <view class="item-info">
+        <text class="item-name">{{item.productName}}</text>
+        <text class="text-small text-gray">¥{{item.price}} × {{item.quantity}}</text>
+      </view>
+      <text class="item-amount">¥{{item.amountStr}}</text>
+    </view>
+    <view class="total-bar">
+      <text class="total-label">合计金额</text>
+      <text class="total-value">¥{{order.totalAmountStr}}</text>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="card" wx:if="{{order.remark}}">
+    <text class="section-title">备注</text>
+    <text class="remark-text">{{order.remark}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-group" wx:if="{{order.status !== '已完成' && order.status !== '已取消'}}">
+    <button class="btn-success" bindtap="onChangeStatus" data-status="已完成" wx:if="{{order.status === '待发货'}}">✅ 确认完成</button>
+    <button class="btn-primary" bindtap="onChangeStatus" data-status="待发货" wx:if="{{order.status === '待确认'}}">📦 确认发货</button>
+    <button class="btn-danger mt-20" bindtap="onChangeStatus" data-status="已取消">❌ 取消订单</button>
+  </view>
+
+  <button class="btn-outline mt-20" bindtap="onDelete" wx:if="{{order.status === '已取消'}}">🗑️ 删除订单</button>
+</view>

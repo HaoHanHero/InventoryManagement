@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-header-icon">📤</text>
+    <text class="page-header-title">产品出库</text>
+    <text class="page-header-desc">销售发货或其他出库操作</text>
+  </view>
+
+  <view class="card">
+    <view class="form-group">
+      <text class="form-label">选择产品 *</text>
+      <picker mode="selector" range="{{productNames}}" value="{{productIndex}}" bindchange="onProductChange">
+        <view class="form-input picker-input">
+          <text>{{productNames[productIndex] || '请选择产品'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 当前库存提示 -->
+    <view class="stock-hint">
+      <text>当前库存：</text>
+      <text class="{{currentStock <= 5 ? 'text-red' : 'text-green'}} text-bold">{{currentStock}}</text>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">出库数量 *</text>
+      <input class="form-input" type="number" value="{{form.quantity}}" data-field="quantity" bindinput="onInput" placeholder="请输入出库数量" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">操作人 *</text>
+      <input class="form-input" value="{{form.operator}}" data-field="operator" bindinput="onInput" placeholder="请输入操作人姓名" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <textarea class="form-textarea" value="{{form.remark}}" data-field="remark" bindinput="onInput" placeholder="如：销售出库、调拨出库等" />
+    </view>
+  </view>
+
+  <button class="btn-warning mt-30" bindtap="onSubmit">确认出库</button>
+</view>

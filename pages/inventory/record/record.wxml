@@ -1,0 +1,28 @@
+<view class="container">
+  <!-- 筛选 -->
+  <view class="filter-bar">
+    <view class="filter-item {{filterType === 'all' ? 'active' : ''}}" bindtap="onFilterChange" data-type="all">全部</view>
+    <view class="filter-item {{filterType === 'in' ? 'active' : ''}}" bindtap="onFilterChange" data-type="in">入库</view>
+    <view class="filter-item {{filterType === 'out' ? 'active' : ''}}" bindtap="onFilterChange" data-type="out">出库</view>
+  </view>
+
+  <view wx:if="{{records.length === 0}}" class="empty-state">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无记录</text>
+  </view>
+
+  <view wx:for="{{records}}" wx:key="id" class="card record-item">
+    <view class="record-header">
+      <text class="tag {{item.typeClass}}">{{item.typeName}}</text>
+      <text class="text-small text-gray">{{item.date}}</text>
+    </view>
+    <view class="record-body">
+      <text class="record-product">{{item.productName || item.productId}}</text>
+      <text class="record-qty {{item.type === 'in' ? 'text-green' : 'text-orange'}}">{{item.type === 'in' ? '+' : '-'}}{{item.quantity}}</text>
+    </view>
+    <view class="record-footer">
+      <text class="text-small text-gray">操作人: {{item.operator}}</text>
+      <text class="text-small text-gray" wx:if="{{item.remark}}">{{item.remark}}</text>
+    </view>
+  </view>
+</view>
